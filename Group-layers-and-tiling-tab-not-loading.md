@@ -114,8 +114,14 @@ Because the xml file only stores the ID of the layer or group layer, the user ne
 
 ![image](https://user-images.githubusercontent.com/79740955/209834927-ae218a06-ab89-4571-a60f-c1dcc9534746.png)
 
-* 
+* The result from grep shows in which xml files this ID can be found, and, in this case, its the "MosselbayLandUnits" layer;
+* The approach to do this for group layers is the same. Copy the group layer ID (e.g. "LayerGroupInfoImpl--3e9103c4:182ac7abea6:-3eb2") and perform a grep on it;
+* The result should be similar to the following:
 
+![image](https://user-images.githubusercontent.com/79740955/209835484-21d3a598-d8fe-4320-83d3-8942c11398d2.png)
+
+* There are two group layers in the result, but because we already know that "Asset Infrastructure" contains the group layer, the group layer is "Water_Network";
+* Do this for each of the group layers.
 
 
 
