@@ -52,7 +52,69 @@ It's important to make a backup of the Geoserver prior to making manual changes,
 
 ![image](https://user-images.githubusercontent.com/79740955/209829705-23f7b409-fdb9-4de4-b7e5-4c368edb516f.png)
 
+### Group layers
 
+This section deals with group layers. Be sure to make a back of the Geoserver prior to doing this step (see above).
+
+* Go into the group layers folder: "_cd layergroups_";
+* List all of the contents: "_ls_". The user should receive a similar response to this (an empty list means that there are no group layers):
+
+![image](https://user-images.githubusercontent.com/79740955/209830466-81b93be7-f8ff-4567-91b2-31c9841b2dfe.png)
+
+* As the user still has the Group Layers tab issue, and cannot remove a group from the Geoserver interface, they need to remove it here;
+* To delete a group, do the following command: "rm <filename>", where <filename> is the xml file of the group to be removed;
+* As the user wants to determine which group layer is causing the issue, remove one layer at a time. Check in the Geoserver interface if the problem has been resolved;
+
+A case like this has been traced back to a faulty layer which has been in use by one of the group layers, which broke the **Group Layers** tab - and therefore making it impossible to access or make changes to groups. 
+
+### Tile Layers
+
+This section deals with a broken Tile Layers interface in Geoserver. As with Group Layers, the cause can be a faulty layer which has tiles generated. 
+
+* Go into the folder which containes the tiles for each group and layer: "_cd gwc-layers_";
+* List all of the contents: "_ls_". The user should receive a similar response to this (an empty list means that there are no tile layers). The list would likely be large, this is because both group tiles and layer tiles are included:
+
+![image](https://user-images.githubusercontent.com/79740955/209831641-fb237105-49e7-42aa-bc92-f689696d4f8c.png)
+
+* If the user has already disabled tiling for all of the layers, but there are still layer-related xml files, remove them using the following command: "rm <filename>".
+* If this did not resolve the problem, disable tile caching for all group layers;
+* If the problem persists, remove each group-related xml file one at a time until the problem is resolved.
+
+Removing a file which is not associated with a layer or group resolved the issue for another project, so this may be the cause of the **Tile Layers** issue - check if it resolved the issue;
+
+## Final steps
+
+Following the above instructions should have solved the problem if it were related to a faulty layer. The user now needs to reenable all layers, tiling and add all groups again, depending on the changes made to solve the problem.
+
+### Layers
+
+* Renable all layers (set enabled and advertised to true);
+* Enable Tile caching for each of the layers; and
+* Keep testing the Tile layers to be sure the problem is not introduced again!
+
+### Group layers
+
+Adding all of the group layers again has a few steps to following, because the only available approach to the user will be to make use of the backuped xml files for the group layers.
+
+* Firstly, try and directly copy one of the group layer xml files into the layersgroup folder. This can be done using the "_docker cp_" command;
+* Check if the group layer shows in the Group Layers tab. This may work, but for some cases the user will need to manually add the group layer again;
+
+If the above did not readd the group layer, the user will need to do it manually. This can be done opening the backuped xml file by using "_cat <filename>_". The contents will consist of the group layers settings and layers. Here is an example, with the likely important parameters:
+* **Name**: Group layer name;
+* **Title**: Title of the group layer. If there is no title, use the Name; and
+* **Publishables**: These will contain the IDs of layer and groups layers stored in this group layer.
+
+![image](https://user-images.githubusercontent.com/79740955/209833786-8aad2637-f0f5-4307-82db-fc854199a6d8.png)
+
+Because the xml file only stores the ID of the layer or group layer, the user needs to make use of a workaround to determine which layer to use. This can be done as follows:
+* Open the docker console;
+* Go to the Geoserver data directory: "_cd /opt/geoserver/data_dir_";
+* Do the following command: "grep -lr "<layer or group ID>"" (e.g. "LayerInfoImpl-59885e9c:17723f2a5d8:-7ff8" for this example);
+* The result should be similar to the following:
+
+![image](https://user-images.githubusercontent.com/79740955/209834927-ae218a06-ab89-4571-a60f-c1dcc9534746.png)
+
+* 
 
 
 
