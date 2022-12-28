@@ -6,6 +6,8 @@ The difficulty at resolving this issue, is that the user cannot access the **Gro
 
 ![image](https://user-images.githubusercontent.com/79740955/209822930-5a65ec80-9580-4c98-8557-2f3b2e5a0f64.png)
 
+# Disable layers
+
 If the **Layers** tab is still functional, it will be best for the user to disable each layer and also disable the layer's Tile Caching. Do the following:
 * Click on the **Layers** tab;
 * Select the layer you would like to disable;
@@ -18,4 +20,6 @@ If the **Layers** tab is still functional, it will be best for the user to disab
 
 ![image](https://user-images.githubusercontent.com/79740955/209824023-c851f116-474e-4e7f-8287-2c32011ba18a.png)
 
+Doing this will remove the layer from the Geoserver Tile Caching. Best will be to remove one layer at a time to determine which layer is the cause. This may not solve the problem, but is the simpliest solution to get started with.
 
+If your problem still persists (e.g. Group Layers and/or Tile Layers is still broken), or the above approach could not be applied, the user will need to go into the Geoserver files to fix the problem. This approach is much more difficult to apply, as it needs to be done using the console/terminal. 
