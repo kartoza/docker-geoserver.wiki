@@ -41,8 +41,9 @@ Do the following when accessing the docker console:
 
 It's important to make a backup of the Geoserver prior to making manual changes, to avoid additional issues. Here is a quick guide on how this can be done:
 * Open the docker console for the Geoserver container;
+* Zip all of the contents of the Geoserver: "zip -r /tmp/geoserver.zip /opt/geoserver/data_dir". This will zip all of the contents of '/opt/geoserver/data_dir' into '/tmp/geoserver.zip';
+* User the following command to copy the zip file to your local machine for save keeping and easy access: "_docker cp <container-id>:/tmp/geoserver.zip /directory/geoserver.zip_"
+
+
+
 * Go to the Geoserver data directory: "_cd /opt/geoserver/data_dir_";
-
-
-
-
