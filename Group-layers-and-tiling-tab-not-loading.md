@@ -34,9 +34,15 @@ Do the following when accessing the docker console:
 
 ![image](https://user-images.githubusercontent.com/79740955/209826356-d275d6e6-66db-4379-9410-8762031361e3.png)
 
-*
+* Now the user can access the container console. Use the following command to accomplish this: "_docker exec -it <container_name> bash_";
+* Simply use the "_exit_" command to go back to the host computer's console.
 
-The first step will be to access the Geoserver Docker console. The following command can be used to accomplish this, : "_docker exec -it <container_name> bash_". 
+### Backup the Geoserver
+
+It's important to make a backup of the Geoserver prior to making manual changes, to avoid additional issues. Here is a quick guide on how this can be done:
+* Open the docker console for the Geoserver container;
+* Go to the Geoserver data directory: "_cd /opt/geoserver/data_dir_";
+
 
 
 
