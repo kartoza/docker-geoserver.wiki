@@ -20,6 +20,23 @@ If the **Layers** tab is still functional, it will be best for the user to disab
 
 ![image](https://user-images.githubusercontent.com/79740955/209824023-c851f116-474e-4e7f-8287-2c32011ba18a.png)
 
-Doing this will remove the layer from the Geoserver Tile Caching. Best will be to remove one layer at a time to determine which layer is the cause. This may not solve the problem, but is the simpliest solution to get started with.
+Doing this will remove the layer from the Geoserver Tile Caching. Best will be to remove one layer at a time to determine which layer is the cause. This may not solve the problem, but is the simpliest solution to get started with and there is also no need to completely remove the layer from Geoserver.
 
-If your problem still persists (e.g. Group Layers and/or Tile Layers is still broken), or the above approach could not be applied, the user will need to go into the Geoserver files to fix the problem. This approach is much more difficult to apply, as it needs to be done using the console/terminal. 
+## Console-based approach
+
+If your problem still persists (e.g. Group Layers and/or Tile Layers is still broken), or the above approach could not be applied, the user will need to go into the Geoserver files to fix the problem. This approach is much more difficult to apply, as it needs to be done using the console/terminal.
+**NOTE**: The user should also not completely delete or change files, and therefore backups are essential!
+
+### Access the Docker console
+
+Do the following when accessing the docker console:
+* Check if the container is running using "docker container ls". The response should include the geoserver docker container. Make note of the container name for later reference ('kartozageoserver_geoserver_1' in this case);
+
+![image](https://user-images.githubusercontent.com/79740955/209826356-d275d6e6-66db-4379-9410-8762031361e3.png)
+
+*
+
+The first step will be to access the Geoserver Docker console. The following command can be used to accomplish this, : "_docker exec -it <container_name> bash_". 
+
+
+
