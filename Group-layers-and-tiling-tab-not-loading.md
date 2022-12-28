@@ -6,3 +6,16 @@ The difficulty at resolving this issue, is that the user cannot access the **Gro
 
 ![image](https://user-images.githubusercontent.com/79740955/209822930-5a65ec80-9580-4c98-8557-2f3b2e5a0f64.png)
 
+If the **Layers** tab is still functional, it will be best for the user to disable each layer and also disable the layer's Tile Caching. Do the following:
+* Click on the **Layers** tab;
+* Select the layer you would like to disable;
+* Uncheck the _Enabled_ and _Advertised_ boxes;
+
+![image](https://user-images.githubusercontent.com/79740955/209823675-91a7d73c-2346-49e1-9bb6-7c76a578e0f3.png)
+
+* Click on the **Tile Caching** tab for the layer; and
+* Uncheck the _Create a cached layer for this layer_.
+
+![image](https://user-images.githubusercontent.com/79740955/209824023-c851f116-474e-4e7f-8287-2c32011ba18a.png)
+
+
