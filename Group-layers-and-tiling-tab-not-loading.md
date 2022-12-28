@@ -44,12 +44,13 @@ It's important to make a backup of the Geoserver prior to making manual changes,
 * Zip all of the contents of the Geoserver: "zip -r /tmp/geoserver.zip /opt/geoserver/data_dir". This will zip all of the contents of '/opt/geoserver/data_dir' into '/tmp/geoserver.zip';
 * User the following command to copy the zip file to your local machine for save keeping and easy access: "_docker cp <container-id>:/tmp/geoserver.zip /directory/geoserver.zip_"
 
-### Manual editing of xml files
+### Directories of the xml files
 
 * Open the docker console for the Geoserver container;
 * Go to the Geoserver data directory: "_cd /opt/geoserver/data_dir_";
-* Type "ls" to see all of the folder contants: The main folders we will be looking at is the **layergroups** and **gwc** folders, depending on whether the issue is with groups or with tiling (or both). The layergroups folder contains an xml file for each group, whereas gwc contains the xml file for each layer or group-layer which has tiling enabled.
+* Type "ls" to see all of the folder contants: The main folders we will be looking at is the **layergroups** and **gwc-layers** folders, depending on whether the issue is with groups or with tiling (or both). The **layergroups** folder contains an xml file for each group, whereas **gwc-layers** contains the xml file for each layer or group-layer which has tiling enabled. Ignore the gwc folder. Its also related to the tiling but not of interest now.
 
+![image](https://user-images.githubusercontent.com/79740955/209829705-23f7b409-fdb9-4de4-b7e5-4c368edb516f.png)
 
 
 
