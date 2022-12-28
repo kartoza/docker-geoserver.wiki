@@ -2,7 +2,7 @@ When a user opens either the **Layer Groups** or the **Tile Layers** tabs (not a
 
 ![image](https://user-images.githubusercontent.com/79740955/209821150-d82965fb-fa84-4985-8b86-7f17de9e5559.png)
 
-The difficulty at resolving this issue, is that the user cannot access the **Group Layers** or **Tiling Layers** tabs, making it impossible to use the Geoserver web interface to disable or remove layers which can be the possible cause. This section will deal with how a user can resolve such cases.
+The difficulty at resolving this issue, is that the user cannot access the **Group Layers** or **Tiling Layers** tabs, making it impossible to use the Geoserver web interface to disable or remove layers which can be the possible cause. This section will deal with how a user can resolve such cases, and worked for cases before. Take note that this might not be the cause of the issue on your side, but these steps should still suffice as a good guide for anyone having issues.
 
 ![image](https://user-images.githubusercontent.com/79740955/209822930-5a65ec80-9580-4c98-8557-2f3b2e5a0f64.png)
 
@@ -123,10 +123,4 @@ Because the xml file only stores the ID of the layer or group layer, the user ne
 * There are two group layers in the result, but because we already know that "Asset Infrastructure" contains the group layer, the group layer is "Water_Network";
 * Do this for each of the group layers.
 
-
-
-
-
-
-
-
+Be sure to keep testing if the Tile Layers or Group Layers tabs causes any issues again while readding layers, groups and tiles for layers and groups. Its difficult to pin down the exact cause in such cases, especially if the Geoserver interface is broken with an error message providing no description of the cause. Using the console makes it more difficult, and deleting files is not something a user wants to do - so always be sure to make a backup of the Geoserver, as discussed above, before doing any of these steps.
